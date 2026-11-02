@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+node_modules/
+build/
+data/raw/*.nc
+data/raw/*.geojson
+presentation/slide-*.png

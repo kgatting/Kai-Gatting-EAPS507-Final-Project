@@ -1,0 +1,10 @@
+numpy>=1.26,<3
+pandas>=2.2,<3
+xarray>=2024.10,<2027
+netCDF4>=1.7,<2
+scipy>=1.13,<2
+matplotlib>=3.9,<4
+pytest>=8,<10
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8

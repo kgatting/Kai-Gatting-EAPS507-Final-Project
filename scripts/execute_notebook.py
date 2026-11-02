@@ -45,7 +45,9 @@ def execute():
                 cell.outputs.append(nbformat.v4.new_output("display_data", data=rich.data, metadata=rich.metadata))
     finally:
         os.chdir(original_cwd)
-    nbformat.write(notebook, path)
+    temporary = path.with_name("." + path.name + ".tmp")
+    nbformat.write(notebook, temporary)
+    temporary.replace(path)
     errors = [output for cell in notebook.cells if cell.cell_type == "code"
               for output in cell.get("outputs", []) if output.output_type == "error"]
     assert not errors, "The executed notebook contains errors."

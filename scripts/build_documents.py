@@ -65,9 +65,11 @@ def footer(canvas, doc):
 
 
 def document(path, story, title):
-    doc = SimpleDocTemplate(str(path), pagesize=(612, 792), leftMargin=43,
+    temporary = path.with_name("." + path.name + ".tmp")
+    doc = SimpleDocTemplate(str(temporary), pagesize=(612, 792), leftMargin=43,
         rightMargin=43, topMargin=39, bottomMargin=46, title=title, author="Kai Gatting")
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    temporary.replace(path)
 
 
 def figure(filename, max_width=WIDTH, max_height=325):

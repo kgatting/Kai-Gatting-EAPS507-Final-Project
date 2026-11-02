@@ -44,7 +44,10 @@ def configure_style():
 
 def save_figure(fig, stem):
     for suffix in ("png", "pdf"):
-        fig.savefig(ROOT / "figures" / f"{stem}.{suffix}", dpi=220, bbox_inches="tight")
+        destination = ROOT / "figures" / f"{stem}.{suffix}"
+        temporary = destination.with_name("." + destination.name + ".tmp")
+        fig.savefig(temporary, format=suffix, dpi=220, bbox_inches="tight")
+        temporary.replace(destination)
     plt.close(fig)
 
 

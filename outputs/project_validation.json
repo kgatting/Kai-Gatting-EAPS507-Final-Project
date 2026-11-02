@@ -1,0 +1,20 @@
+{
+  "data_provenance_checksums_passed": true,
+  "code_functions": 8,
+  "passing_unit_tests": 18,
+  "independent_data_checks": 8,
+  "executed_code_cells": 12,
+  "notebook_error_outputs": 0,
+  "notebook_figure_outputs": 4,
+  "readable_png_files": 8,
+  "slide_count": 10,
+  "speaker_notes_slides": 10,
+  "pdf_page_counts": {
+    "docs/Hawaii_SST_Final_Report.pdf": 5,
+    "docs/Hawaii_SST_Project_Proposal.pdf": 1,
+    "presentation/Hawaii_SST_Speaking_Script.pdf": 3
+  },
+  "presentation_estimated_seconds_at_140_wpm": 507,
+  "external_github_publication_performed": false,
+  "student_voice_recording_performed": false
+}

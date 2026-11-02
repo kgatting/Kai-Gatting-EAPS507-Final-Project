@@ -57,6 +57,12 @@ needed. Executing the notebook recreates the figures and result tables.
 The report and slides are already supplied. Their source builders are included
 under `scripts/` for transparency and optional regeneration, with separate
 document-generation dependencies described there.
+The notebook executor uses a fresh in-process IPython shell, which avoids local
+kernel sockets blocked by the preparation host. Every cell executes in order and
+retains real outputs. The same notebook can run normally in Jupyter. The optional
+PDF builder needs `reportlab` and `pillow`; the optional slide builder uses the
+artifact authoring runtime and its presentations skill path. Editing the supplied
+PowerPoint does not require those authoring dependencies.
 
 ## Study design
 

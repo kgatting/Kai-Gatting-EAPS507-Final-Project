@@ -1,0 +1,94 @@
+{
+  "question": "How did sea surface temperatures around the main Hawaiian Islands change between 1982 and 2025?",
+  "period": "1982-2025",
+  "baseline": "1991-2020",
+  "early_period": "1982-1991",
+  "late_period": "2016-2025",
+  "region": {
+    "south_deg_n": 18,
+    "north_deg_n": 23,
+    "west_deg_e": -162,
+    "east_deg_e": -153
+  },
+  "grid_spacing_degrees": 0.25,
+  "complete_ocean_cells": 708,
+  "excluded_cells": 12,
+  "source_checks": {
+    "months": 528,
+    "first_month": "1982-01",
+    "last_month": "2025-12",
+    "latitude_cells": 20,
+    "longitude_cells": 36,
+    "min_sst_c": 21.548927307128906,
+    "max_sst_c": 29.3799991607666,
+    "missing_fraction": 0.016666666666666666,
+    "valid_cells_min": 708,
+    "valid_cells_max": 708
+  },
+  "annual_baseline_sst_c": 25.413981921431652,
+  "early_decade_sst_c": 25.28677126098476,
+  "late_decade_sst_c": 25.946954466616074,
+  "late_minus_early_c": 0.6601832056313128,
+  "trend_c_per_decade": 0.17831705111782767,
+  "fitted_change_1982_2025_c": 0.766763319806659,
+  "warmest_year": 2019,
+  "warmest_year_sst_c": 26.300937795909075,
+  "warmest_year_anomaly_c": 0.8869558744774224,
+  "coolest_year": 1999,
+  "coolest_year_sst_c": 24.56437091431093,
+  "coolest_year_anomaly_c": -0.8496110071207212,
+  "grid_difference_min_c": 0.38160065573911695,
+  "grid_difference_max_c": 0.8672481840364803,
+  "grid_cells_warmer_fraction": 1.0,
+  "largest_seasonal_increase_month": "Apr",
+  "largest_seasonal_increase_c": 0.9429553220665383,
+  "smallest_seasonal_increase_month": "Mar",
+  "smallest_seasonal_increase_c": 0.43110112853477744,
+  "all_months_warmer": true,
+  "domain_sensitivity": [
+    {
+      "region": "Main analysis",
+      "south_deg_n": 18,
+      "north_deg_n": 23,
+      "west_deg_e": -162,
+      "east_deg_e": -153,
+      "complete_ocean_cells": 708,
+      "trend_c_per_decade": 0.17831705111782767,
+      "late_minus_early_c": 0.6601832056313128
+    },
+    {
+      "region": "Smaller surrounding box",
+      "south_deg_n": 19,
+      "north_deg_n": 22,
+      "west_deg_e": -160,
+      "east_deg_e": -154,
+      "complete_ocean_cells": 278,
+      "trend_c_per_decade": 0.17699323875039114,
+      "late_minus_early_c": 0.6627376731850845
+    },
+    {
+      "region": "Larger surrounding box",
+      "south_deg_n": 17,
+      "north_deg_n": 24,
+      "west_deg_e": -164,
+      "east_deg_e": -151,
+      "complete_ocean_cells": 1444,
+      "trend_c_per_decade": 0.17656692611997687,
+      "late_minus_early_c": 0.6509029089911635
+    }
+  ],
+  "interpretation": "Descriptive regional SST changes. No causal attribution or formal significance test.",
+  "data_checks": {
+    "all_passed": true,
+    "checks": [
+      "Exactly 528 unique, consecutive monthly observations, January 1982 to December 2025",
+      "Ordered, finite spatial coordinates and Celsius values inside source valid range",
+      "Fixed ocean mask includes only cells valid in all 528 months",
+      "Cosine-weighted mean matches independent NumPy calculation",
+      "Each 1991-2020 calendar-month anomaly has a zero reference-period mean",
+      "Trend matches independent numpy.polyfit result",
+      "Regional trend equals the area-weighted mean of grid-cell trends",
+      "1982 annual mean matches independent month-length-weighted calculation"
+    ]
+  }
+}

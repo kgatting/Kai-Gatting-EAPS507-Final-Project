@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "checks": [
+    "Exactly 528 unique, consecutive monthly observations, January 1982 to December 2025",
+    "Ordered, finite spatial coordinates and Celsius values inside source valid range",
+    "Fixed ocean mask includes only cells valid in all 528 months",
+    "Cosine-weighted mean matches independent NumPy calculation",
+    "Each 1991-2020 calendar-month anomaly has a zero reference-period mean",
+    "Trend matches independent numpy.polyfit result",
+    "Regional trend equals the area-weighted mean of grid-cell trends",
+    "1982 annual mean matches independent month-length-weighted calculation"
+  ]
+}

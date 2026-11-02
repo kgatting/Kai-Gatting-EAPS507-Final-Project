@@ -1,0 +1,4 @@
+region,south_deg_n,north_deg_n,west_deg_e,east_deg_e,complete_ocean_cells,trend_c_per_decade,late_minus_early_c
+Main analysis,18,23,-162,-153,708,0.17831705111782767,0.6601832056313128
+Smaller surrounding box,19,22,-160,-154,278,0.17699323875039114,0.6627376731850845
+Larger surrounding box,17,24,-164,-151,1444,0.17656692611997687,0.6509029089911635

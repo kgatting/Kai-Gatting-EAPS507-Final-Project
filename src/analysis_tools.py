@@ -97,8 +97,10 @@ def area_weighted_mean(sst: xr.DataArray, mask: xr.DataArray | None = None) -> x
         raise ValueError("Mask coordinates must match SST exactly.") from error
     if not bool(mask.any()):
         raise ValueError("Mask contains no ocean cells.")
-    weights = np.cos(np.deg2rad(sst.latitude))
-    out = sst.where(mask).weighted(weights).mean(("latitude", "longitude"))
+    # The source stores float32 values and coordinates. Accumulate in float64
+    # so summation order does not noticeably alter regional means.
+    weights = np.cos(np.deg2rad(sst.latitude.astype("float64")))
+    out = sst.astype("float64").where(mask).weighted(weights).mean(("latitude", "longitude"))
     out.name = "regional_sst"
     out.attrs = {"units": "degree_C", "long_name": "Area-weighted regional SST"}
     return out

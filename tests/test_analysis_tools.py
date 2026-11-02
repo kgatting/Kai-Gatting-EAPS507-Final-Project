@@ -69,6 +69,15 @@ def test_fixed_mask_excludes_a_cell_missing_once():
     np.testing.assert_allclose(area_weighted_mean(data, mask), 25)
 
 
+def test_float32_source_accumulates_in_float64():
+    data = cube().astype("float32").assign_coords(latitude=np.array([0, 60], dtype="float32"))
+    data[:, 0, :] = 10
+    data[:, 1, :] = 20
+    result = area_weighted_mean(data)
+    assert result.dtype == np.dtype("float64")
+    np.testing.assert_allclose(result, 40 / 3, rtol=1e-12)
+
+
 def test_area_weights_reject_misaligned_mask():
     data = cube()
     mask = fixed_ocean_mask(data).assign_coords(longitude=[202, 203])

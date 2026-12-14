@@ -1,133 +1,75 @@
-# Ocean Temperature Changes Around The Hawaiian Islands (1982-2025)
+# Ocean Temperature Changes Around the Hawaiian Islands (1982–2025)
 
-Kai Gatting EAPS 50700 Final Project
+**Kai Gatting | EAPS 50700 Final Project**
 
-**Question:** How did sea surface temperatures around the main Hawaiian Islands
-change between 1982 and 2025?
+Repository: [Kai-Gatting-EAPS507-Final-Project](https://github.com/kgatting/Kai-Gatting-EAPS507-Final-Project)
 
-The analysis uses real NOAA OISST v2.1 monthly data. The regional trend is +0.178 degrees C per decade. The 2016-2025 decade averaged 25.947 degrees C, compared with 25.287 degrees C in 1982-1991, which is a difference of +0.660 degrees C. All twelve calendar months were warmer in the later decade. These are descriptive regional results. The project does not perform a formal significance test orattribute the change to a specific cause.
+## Question and main findings
 
-## Start here
+How did sea surface temperatures around the main Hawaiian Islands change between 1982 and 2025?
 
-- `docs/Hawaii_SST_Final_Report.pdf` is the concise scientific report.
-- `notebooks/final_analysis.ipynb` is the executed notebook with code and outputs.
-- `presentation/Hawaii_SST_Presentation.pptx` has editable slide text and speaker notes.
-- `presentation/Hawaii_SST_Speaking_Script.pdf` is a timed script for an 8-10 minute recording.
-- `SUBMISSION_GUIDE.md` explains the remaining publishing and recording steps.
+This project uses NOAA OISST v2.1 monthly data and Python with xarray. The regional temperature trend is **+0.178 °C per decade**. The 2016–2025 average was **25.947 °C**, compared with **25.287 °C** in 1982–1991, a difference of **+0.660 °C**. All twelve calendar months were warmer in the later decade. These are descriptive results. No formal statistical significance test or causal attribution is performed.
 
-## Setup
+## Project files
 
-Use Python 3.12. From the project root:
+| File or folder | Purpose |
+|---|---|
+| `notebooks/final_analysis.ipynb` | Main notebook with the question, analysis, figures, and interpretation |
+| `src/analysis_tools.py` | Reusable functions imported by the notebook |
+| `tests/test_analysis_tools.py` | Unit tests for the analysis functions |
+| `scripts/` | Download and analysis code used by the notebook |
+| `figures/` | Four scientific figures and their captions |
+| `data/` | Data-access instructions, source metadata, and processed results |
+| `outputs/` | Numerical summaries and saved validation results |
+| `requirements.txt` and `requirements-lock.txt` | Required packages and recorded package versions |
+| `docs/references.md` | Scientific and data references |
 
-```bash
-python -m venv .venv
-```
+## Running the project in Jupyter
 
-Activate the environment on macOS/Linux with `source .venv/bin/activate`, or on
-Windows PowerShell with `.venv\Scripts\Activate.ps1`. Then:
+Download or clone the full repository. Keep its folders together because the notebook imports code from `src/` and `scripts/`.
 
-```bash
-python -m pip install -r requirements.txt
-python -m ipykernel install --user --name hawaii-sst --display-name "Hawaii SST"
-```
+For the course workflow, use the assigned Jupyter kernel: **Python (My eaps227-2026 Kernel)**. The requirements files document the project's Python dependencies.
 
-`requirements-lock.txt` records the exact directly used package versions in the
-tested environment. The broader `requirements.txt` supports normal installation.
-Internet access is needed for the first data download if the raw snapshot was not
-included. Opening the notebook requires Jupyter or VS Code with notebook support.
+1. Open `notebooks/final_analysis.ipynb`.
+2. Select **Python (My eaps227-2026 Kernel)**.
+3. Restart the kernel and run all cells from beginning to end.
+4. Check that all cells finish without errors and that the figures and test results appear. Save the notebook with its outputs.
 
-## Run in order
+The notebook downloads missing inputs, recreates figures and result tables, and runs the tests. Internet access is needed for the first download. Existing inputs are reused. Raw NetCDF and coastline files are excluded from Git; access instructions and source metadata are retained in `data/`.
 
-```bash
-python scripts/download_data.py
-python -m pytest -q
-python scripts/run_analysis.py
-python scripts/execute_notebook.py
-```
+The notebook runs the unit tests near the end, so a separate terminal command is not needed for this workflow.
 
-Alternatively, open `notebooks/final_analysis.ipynb`, select the installed kernel,
-restart it, and run every cell in order. The notebook finds the project root
-relative to its current folder. No machine-specific paths or credentials are
-needed. Executing the notebook recreates the figures and result tables.
-The report and slides are already supplied. Their source builders are included
-under `scripts/` for transparency and optional regeneration, with separate
-document-generation dependencies described there.
-The notebook executor uses a fresh in-process IPython shell, which avoids local
-kernel sockets blocked by the preparation host. Every cell executes in order and
-retains real outputs. The same notebook can run normally in Jupyter. The optional
-PDF builder needs `reportlab` and `pillow`; the optional slide builder uses the
-artifact authoring runtime and its presentations skill path. Editing the supplied
-PowerPoint does not require those authoring dependencies.
+## Data and methods
 
-## Study design
+The data contain monthly sea surface temperature in degrees Celsius on a 0.25° grid. The analysis covers 18–23°N and 162–153°W, January 1982 through December 2025. There are 528 monthly fields and 708 ocean cells with complete coverage. Twelve cells are excluded because they are missing throughout the record.
 
-The main box covers 18-23 degrees N and 162-153 degrees W at the original
-0.25-degree grid spacing. There are 528 monthly fields and 708 complete ocean
-cells. All 12 excluded cells are missing throughout the record. Longitude is
-converted from the source's 0-360 convention to -180..180, and xarray selects the
-analysis rectangle from a slightly larger downloaded envelope.
+xarray subsets the region, applies a fixed ocean mask, and calculates averages and anomalies. Regional means use cosine(latitude) weights to account for grid-cell area. Annual means weight months by their number of days. Anomalies use a 1991–2020 baseline.
 
-The regional mean uses cosine(latitude) weights on a fixed complete-ocean mask.
-Calculations accumulate in 64-bit precision. Calendar-day weights combine the
-twelve monthly means into annual means. Each annual value contributes equally
-to its ten-year comparison period. Annual anomalies subtract the 1991-2020 mean
-annual SST. Monthly anomalies subtract the corresponding calendar month's
-1991-2020 climatology. A least-squares fit over all 44 annual values supplies a
-descriptive trend, and gridded decade differences show the spatial pattern.
-
-The first and last decades have equal lengths and were chosen before examining
-the results. Smaller and larger regional boxes yield trends of +0.177 and +0.177
-degrees C per decade, close to the main result. This is a domain sensitivity
-check, not an uncertainty confidence interval.
+A least-squares fit describes the trend across 44 annual values. The decade comparison gives each annual mean equal weight. Smaller and larger regional boxes provide a sensitivity check, with trends near +0.177 °C per decade.
 
 ## Validation
 
-The suite contains **18 passing tests**, including known-answer cases, invalid
-inputs, vectorized calculations, leap-year weighting, missing-data behavior, and
-float32 source accumulation. The pipeline also runs **eight real-data checks**:
-time coverage, coordinate/range checks, a fixed valid mask, an independent spatial
-mean, zero-mean baseline monthly anomalies, an independent fitted slope, agreement
-between regional and gridded trends, and an independent calendar-weighted mean.
-Logs are in `outputs/`. None of the code tests are statistical significance tests.
+The suite contains 18 tests covering normal inputs, expected errors, vectorized calculations, missing data, and calendar weighting. Eight additional checks examine data coverage, coordinates, temperature ranges, masks, averages, anomalies, and trends. Saved validation results are in `outputs/`. These are code and calculation checks, not statistical significance tests.
 
 ## Figures
 
-1. Annual regional SST anomalies and the 1982-2025 trend.
-2. Seasonal climatologies for the first and last decades and their differences.
-3. Gridded difference between 2016-2025 and 1982-1991.
-4. Study area with 1991-2020 mean SST.
+1. Annual regional temperature anomalies and the 1982–2025 trend.
+2. Seasonal temperature comparisons between the first and last decades.
+3. Spatial differences between 2016–2025 and 1982–1991.
+4. The study region and its 1991–2020 mean sea surface temperature.
 
-Each figure is provided as PNG and PDF. Full captions are in
-`figures/figure_captions.md` and the notebook/report.
+Figures are saved as PNG and PDF files. Captions are included in the notebook and `figures/figure_captions.md`.
 
-## Limitations
+## Limitations and next step
 
-The rectangle includes substantial open ocean, and 0.25-degree cells cannot
-resolve every bay, reef, or shoreline. Monthly averaging conceals short heat
-events. A fixed, complete-coverage mask removes missing cells, while the underlying
-OISST product already interpolates observations and incorporates adjustments.
-The product's changes in observing systems and processing can affect consistency.
-Natural climate variability influences annual values and decade comparisons.
-This single dataset and descriptive fit do not separate those influences or
-establish a cause. The domain test does not quantify observational uncertainty.
-A useful next step is comparison with independent coastal measurements and daily
-SST for heat-event duration.
+The region includes open ocean, and the grid cannot resolve individual bays, reefs, or shorelines. Monthly averages conceal short heat events. OISST interpolates observations and includes adjustments; changes in observing systems and processing can affect consistency. Natural climate variability also affects the comparisons.
 
-## Git and data
-
-The archive preserves this project's local Git history, with real commits made
-as code, analysis, and presentation materials developed. The repository has no
-configured remote and has not been uploaded to GitHub. The notebook uses the
-small local raw snapshot or downloads it when absent. Raw data and coastline
-files are ignored by Git; access instructions and checksums are tracked.
-Do not add the virtual environment to Git.
+The analysis does not quantify observational uncertainty or establish a cause. The regional sensitivity check is not a confidence interval. A useful next step is comparison with independent coastal measurements and daily temperatures.
 
 ## Sources and assistance
 
-Data: NOAA OISST v2.1, distributed as monthly means by NOAA PSL/ERDDAP.
-See `data/README.md`, `docs/references.md`, and the recorded download provenance
-for source URLs and methodological references. Map land geometry: Natural Earth.
+Temperature data: NOAA OISST v2.1 monthly means through NOAA PSL and ERDDAP. Coastline: Natural Earth.
 
-Code, calculations, and draft materials were prepared with assistance from
-ChatGPT (Codex). The student should review the analysis, understand the functions
-and limitations, and prepare their own recorded presentation before submission.
+See `data/README.md` for data-access instructions and `docs/references.md` for source URLs and scientific references.
+
+Code, calculations, and draft materials were prepared with assistance from ChatGPT (Codex).

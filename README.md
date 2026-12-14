@@ -8,7 +8,7 @@ Repository: [Kai-Gatting-EAPS507-Final-Project](https://github.com/kgatting/Kai-
 
 How did sea surface temperatures around the main Hawaiian Islands change between 1982 and 2025?
 
-This project uses NOAA OISST v2.1 monthly data and Python with xarray. The regional temperature trend is +0.178 °C per decade. Where the 2016-2025 average was 25.947 °C, compared to 25.287 °C in 1982-1991, which is a difference of +0.660 °C. The average Sea Surface Temperature (SST) for each calendar month was also higher in 2016–2025 than in 1982–1991.. In addition, these are my descriptive results and no formal statistical significance test or causal attribution was performed.
+This project uses NOAA OISST v2.1 monthly data and Python with xarray. The regional temperature trend is +0.178 °C per decade. Where the 2016-2025 average was 25.947 °C, compared to 25.287 °C in 1982-1991, which is a difference of +0.660 °C. The average Sea Surface Temperature (SST) for each calendar month was also higher in 2016-2025 than in 1982-1991. In addition, these are my descriptive results and no formal statistical significance test or causal attribution was performed.
 
 ## Project Files
 

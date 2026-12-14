@@ -1,6 +1,6 @@
 # NOAA Regional Surface Sea Temperautre (SST) Input
 
-The included `hawaii_oisst_monthly_1982_2025.nc` file is the original approximately 3 MB regional NOAA OISST v2.1 monthly snapshot. It contains real sea surface temperatures, not simulated data.
+The included `hawaii_oisst_monthly_1982_2025.nc` file is the original regional NOAA OISST v2.1 monthly snapshot. Within it contains real sea surface temperatures.
 
 - Variable: `sst`, in degrees Celsius.
 - Original dimensions: time, latitude, longitude.

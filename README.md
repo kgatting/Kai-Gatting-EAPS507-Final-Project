@@ -61,7 +61,7 @@ Figures are saved as PNG and PDF files and captions are included in the notebook
 
 ## Limitations and Next Steps
 
-The region includes the open Pacific ocean, and the grid cannot resolve individual bays, reefs, or shorelines. Also monthly averages conceal short heat events. OISST interpolates observations and includes adjustments, which are changes in observing systems and processing can affect consistency. Finally, natural climate variability also affects the comparisons.
+The region includes the open Pacific ocean, and the grid cannot resolve individual bays, reefs, or shorelines. Also monthly averages conceal short heat events. OISST interpolates observations and includes adjustments, which are changes in observing systems and processing that can affect consistency. Finally, natural climate variability also affects the comparisons.
 
 This analysis does not quantify observational uncertainty or establish a cause. So, the regional sensitivity check is not a confidence interval. But a useful next steps is running a comparison with independent coastal measurements and daily temperatures.
 

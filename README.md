@@ -1,16 +1,11 @@
-# Ocean temperature changes around the Hawaiian Islands, 1982-2025
+# Ocean Temperature Changes Around The Hawaiian Islands (1982-2025)
 
-EAPS 50700 final project - Reproducible Geoscience Data Analysis
+Kai Gatting EAPS 50700 Final Project
 
 **Question:** How did sea surface temperatures around the main Hawaiian Islands
 change between 1982 and 2025?
 
-The analysis uses real NOAA OISST v2.1 monthly data. The regional trend is
-**+0.178 degrees C per decade**. The 2016-2025 decade averaged **25.947 degrees C**,
-compared with **25.287 degrees C** in 1982-1991, a difference of **+0.660 degrees C**.
-All twelve calendar months were warmer in the later decade. These are descriptive
-regional results. The project does not perform a formal significance test or
-attribute the change to a specific cause.
+The analysis uses real NOAA OISST v2.1 monthly data. The regional trend is +0.178 degrees C per decade. The 2016-2025 decade averaged 25.947 degrees C, compared with 25.287 degrees C in 1982-1991, which is a difference of +0.660 degrees C. All twelve calendar months were warmer in the later decade. These are descriptive regional results. The project does not perform a formal significance test orattribute the change to a specific cause.
 
 ## Start here
 

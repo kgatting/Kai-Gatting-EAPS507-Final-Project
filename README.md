@@ -70,5 +70,3 @@ This analysis does not quantify observational uncertainty or establish a cause. 
 Temperature data: NOAA OISST v2.1 monthly means through NOAA PSL and ERDDAP. The maps use latitude and longitude directly, without a coastline layer.
 
 See `data/README.md` for data-access instructions and `docs/references.md` for source URLs and scientific references.
-
-Code, calculations, tests, and draft materials were prepared with assistance from ChatGPT (Codex).

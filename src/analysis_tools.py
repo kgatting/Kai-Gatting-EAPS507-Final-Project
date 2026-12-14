@@ -4,15 +4,12 @@ All temperature differences are in degrees Celsius, and slopes are degrees
 Celsius per decade. Functions do not download data or depend on local paths.
 """
 
-from __future__ import annotations
-
 import numpy as np
 import pandas as pd
 import xarray as xr
 
 
-def subset_region(sst: xr.DataArray, south: float = 18, north: float = 23,
-                  west: float = -162, east: float = -153) -> xr.DataArray:
+def subset_region(sst, south=18, north=23, west=-162, east=-153):
     """Normalize longitude to -180..180 and select a non-dateline rectangle.
 
     Parameters are grid-cell-center bounds in degrees north/east. An empty
@@ -31,7 +28,7 @@ def subset_region(sst: xr.DataArray, south: float = 18, north: float = 23,
     return out
 
 
-def validate_monthly_sst(sst: xr.DataArray) -> dict:
+def validate_monthly_sst(sst):
     """Check dimensions, unique ordered months, coordinate order, and SST range.
 
     Missing land cells are allowed. Every month must have at least one valid
@@ -69,7 +66,7 @@ def validate_monthly_sst(sst: xr.DataArray) -> dict:
             "valid_cells_max": int(sst.notnull().sum(("latitude", "longitude")).max())}
 
 
-def fixed_ocean_mask(sst: xr.DataArray) -> xr.DataArray:
+def fixed_ocean_mask(sst):
     """Return cells with valid SST in every month, keeping area fixed in time."""
     mask = sst.notnull().all("time")
     if not bool(mask.any()):
@@ -78,7 +75,7 @@ def fixed_ocean_mask(sst: xr.DataArray) -> xr.DataArray:
     return mask
 
 
-def area_weighted_mean(sst: xr.DataArray, mask: xr.DataArray | None = None) -> xr.DataArray:
+def area_weighted_mean(sst, mask=None):
     """Average ocean SST with cosine(latitude) weights over a regular lat/lon grid.
 
     A supplied mask must have only latitude and longitude dimensions and align
@@ -106,7 +103,7 @@ def area_weighted_mean(sst: xr.DataArray, mask: xr.DataArray | None = None) -> x
     return out
 
 
-def annual_mean(monthly: xr.DataArray) -> xr.DataArray:
+def annual_mean(monthly):
     """Compute calendar-year means weighted by the number of days in each month.
 
     Each year must contain twelve unique months. If a cell has a missing month,
@@ -130,7 +127,7 @@ def annual_mean(monthly: xr.DataArray) -> xr.DataArray:
     return out
 
 
-def monthly_anomalies(sst: xr.DataArray, start: int = 1991, end: int = 2020) -> xr.DataArray:
+def monthly_anomalies(sst, start=1991, end=2020):
     """Subtract the 1991-2020 climatology for the corresponding calendar month.
 
     All reference months must be present. The function supports vectorized
@@ -150,7 +147,7 @@ def monthly_anomalies(sst: xr.DataArray, start: int = 1991, end: int = 2020) -> 
     return out
 
 
-def linear_trend(annual: xr.DataArray) -> xr.DataArray:
+def linear_trend(annual):
     """Return descriptive least-squares slopes in degrees C per decade.
 
     The year axis can accompany any number of spatial dimensions. Incomplete
@@ -169,7 +166,7 @@ def linear_trend(annual: xr.DataArray) -> xr.DataArray:
     return out
 
 
-def decade_difference(annual: xr.DataArray, early=(1982, 1991), late=(2016, 2025)) -> xr.DataArray:
+def decade_difference(annual, early=(1982, 1991), late=(2016, 2025)):
     """Subtract two equal-length, complete periods of annual means (late-early)."""
     if early[1] - early[0] != late[1] - late[0] or early[0] > early[1]:
         raise ValueError("Comparison periods must have equal positive lengths.")

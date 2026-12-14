@@ -1,59 +1,31 @@
-# Data access and provenance
+# NOAA regional SST input
 
-The analysis uses **real NOAA OISST v2.1 monthly mean sea surface temperature**,
-not simulated values. NOAA PSL aggregates the daily OISST product to monthly
-means. The NOAA ERDDAP service distributes that monthly gridded field.
+The included `hawaii_oisst_monthly_1982_2025.nc` file is the original approximately 3 MB regional NOAA OISST v2.1 monthly snapshot. It contains real sea surface temperatures, not simulated data.
 
-- Dataset ID: `noaa_psl_2d74_d418_a6fb`
-- Variable: `sst`, units `degree_C`
-- Source grid: 0.25 degrees latitude by 0.25 degrees longitude
-- Source dimensions: time, latitude, longitude
-- Analysis period: January 1982 through December 2025 (528 months)
-- Downloaded envelope: grid-cell centers inside 17-24 degrees N, 164-151 degrees W
-- Main analysis: grid-cell centers inside 18-23 degrees N, 162-153 degrees W
-- Baseline: 1991-2020
-- First/last decades: 1982-1991 and 2016-2025
+- Variable: `sst`, in degrees Celsius.
+- Original dimensions: time, latitude, longitude.
+- Grid spacing: 0.25°.
+- Period: January 1982 through December 2025, 528 monthly fields.
+- Downloaded envelope: grid-cell centers within 17–24°N and 164–151°W.
+- Main analysis: 18–23°N and 162–153°W.
+- Source retrieval: November 2, 2026, as recorded in the original download record.
+- File size: 3,086,416 bytes.
+- SHA-256: `bb84a887622f7e07e4f03e053f381b48dd3fa2148d5320a4119fc6a64a32cfe2`.
 
-Run from the project root:
+The notebook reads this local NetCDF3 file with xarray's SciPy engine. Keeping the snapshot with the project avoids a network download during the analysis. The NetCDF file retains NOAA's source attributes. It has not been edited for this revision.
 
-```bash
-python scripts/download_data.py
-```
+## Access the data from NOAA
 
-The script requests only a small regional NetCDF file (about 3 MB), not the
-global dataset. It also downloads source metadata and the Natural Earth 1:50m
-land polygons used for map context. Files already present are reused. Use
-`--refresh` only when deliberately fetching a new source snapshot. The exact
-URLs, retrieval dates, byte counts, and SHA-256 checksums are in
-`raw/download_provenance.json`. The provided archive includes the raw snapshot
-for an offline rerun. Git ignores raw NetCDF/coastline files, so a fresh clone
-downloads them through this script.
+Dataset metadata: https://comet.nefsc.noaa.gov/erddap/info/noaa_psl_2d74_d418_a6fb/index.html
 
-Raw files are read-only inputs to analysis. Missing values from the NetCDF
-metadata are decoded by xarray. Twelve of the 720 cells in the main rectangle
-are masked, and 708 have valid data in all 528 months. The fixed complete-ocean
-mask prevents changing spatial coverage from changing the regional average.
-No missing SST values are filled by this project. OISST itself interpolates
-observations onto its grid, as described by NOAA.
+The following original NOAA request downloads the same region and time range:
 
-`processed/` contains regional monthly/annual CSV tables, the monthly seasonal
-comparison, a domain-sensitivity table, and a NetCDF file holding gridded results.
-`../outputs/summary.json` and `data_checks.json` contain the numerical results
-and assertions used by the report and presentation.
+[Download the regional NetCDF from NOAA](https://comet.nefsc.noaa.gov/erddap/griddap/noaa_psl_2d74_d418_a6fb.nc?sst%5B(1982-01-01T00:00:00Z):1:(2025-12-01T00:00:00Z)%5D%5B(17.125):1:(23.875)%5D%5B(196.125):1:(208.875)%5D)
 
-## Authoritative sources
+NOAA product description: https://www.ncei.noaa.gov/products/optimum-interpolation-sst
 
-NOAA product description:
-https://www.ncei.noaa.gov/products/optimum-interpolation-sst
+The original longitude coordinates use 0–360°. The notebook's region-selection function converts them to −180–180° and selects the main region. A fixed ocean mask retains only cells valid in all months. Missing source observations are not filled by this project.
 
-NOAA monthly data metadata and access:
-https://comet.nefsc.noaa.gov/erddap/info/noaa_psl_2d74_d418_a6fb/index.html
+## Processed results
 
-Underlying monthly source field:
-https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.mean.nc
-
-Natural Earth land polygons, public domain:
-https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/
-
-OISST is freely available with NOAA's stated limitations. Natural Earth data
-are public domain. Cite the original data producers when reusing these files.
+`processed/` contains the calculated summary, annual and monthly regional temperatures, seasonal comparisons, and regional sensitivity results as CSV files. Running the notebook recreates these tables from the input data.

@@ -8,34 +8,33 @@ Repository: [Kai-Gatting-EAPS507-Final-Project](https://github.com/kgatting/Kai-
 
 How did sea surface temperatures around the main Hawaiian Islands change between 1982 and 2025?
 
-This project uses NOAA OISST v2.1 monthly data and Python with Carray. The regional temperature trend is +0.178 °C per decade. Where the 2016-2025 average was 25.947 °C, compared to 25.287 °C in 1982-1991, which is a difference of +0.660 °C. Therefore, all 12 months were warmer in the later decade. In addition, these are my descriptive results and no formal statistical significance test or causal attribution was performed.
+This project uses NOAA OISST v2.1 monthly data and Python with xarray. The regional temperature trend is +0.178 °C per decade. Where the 2016-2025 average was 25.947 °C, compared to 25.287 °C in 1982-1991, which is a difference of +0.660 °C. Therefore, all 12 months were warmer in the later decade. In addition, these are my descriptive results and no formal statistical significance test or causal attribution was performed.
 
 ## Project Files
 
 | File or Folder | Purpose |
 |---|---|
-| `notebooks/final_analysis.ipynb` | Main Notebook with the Question, Analysis, Figures, and Interpretation |
+| `final_analysis.ipynb` | Main Notebook with the Question, Analysis, Figures, and Interpretation |
 | `src/analysis_tools.py` | Imported Reusable Functions |
 | `tests/test_analysis_tools.py` | Analysis Functions Unit Tests |
-| `scripts/` | Download and Analysis Code |
 | `figures/` | Four Scientific Figures and Captions |
 | `data/` | Data-Access Instructions, Source Metadata, and Processed Results |
-| `outputs/` | Numerical Summaries and Saved Validation Results |
-| `requirements.txt` and `requirements-lock.txt` | Required Packages and Recorded Package Versions |
+| `data/processed/` | Numerical Results Saved by the Notebook |
+| `requirements.txt` | Required Python Packages |
 | `docs/references.md` | Scientific and Data References |
 
-## Running the Project in Jupyter Nootbook
+## Running the Project in Jupyter Notebook
 
-Download the full repository and keep its folders together because the notebook imports code from the `src/` and `scripts/`!
+Download the full repository and keep its folders together because the notebook imports code from the `src/` and `tests/` folders.
 
-Use the **Python (My eaps227-2026 Kernel)** The requirements files document the project's Python dependencies.
+Use **Python (My eaps227-2026 Kernel)**. The requirements file documents the project's Python dependencies.
 
-1. Open `notebooks/final_analysis.ipynb`.
+1. Open `final_analysis.ipynb`.
 2. Select **Python (My eaps227-2026 Kernel)**.
 3. Restart the kernel and run all cells from beginning to end.
 4. Check that all cells finish without errors and that the figures and test results appear and save the notebook with its outputs.
 
-The notebook downloads missing inputs, recreates figures and result tables, and runs the tests. Internet access is needed for the first download. Existing inputs are reused. Raw NetCDF and coastline files are excluded from Git; access instructions and source metadata are retained in `data/`.
+The regional input file is included as `data/hawaii_oisst_monthly_1982_2025.nc` (approximately 3 MB), so running the analysis does not require a data download. The notebook recreates the figures and result tables and runs the tests. Data-access instructions and the source checksum are in `data/README.md`.
 
 The notebook runs the unit tests near the end, so a separate terminal command is not needed for this workflow!
 
@@ -49,7 +48,7 @@ A least-squares fit best describes the trend across all 44 annual values and the
 
 ## Validation
 
-The suite contains 18 tests covering normal inputs, expected errors, vectorized calculations, missing data, and calendar weighting. Where eight additional checks examine data coverage, coordinates, temperature ranges, masks, averages, anomalies, and trends. Importantly, saved validation results are in `outputs/` and these are code and calculation checks, not statistical significance tests!
+The suite contains 18 tests covering normal inputs, expected errors, vectorized calculations, missing data, and calendar weighting. Where eight additional checks examine data coverage, coordinates, temperature ranges, masks, averages, anomalies, and trends. The validation results appear in `final_analysis.ipynb`. These are code and calculation checks, not statistical significance tests.
 
 ## Figures
 
@@ -68,6 +67,8 @@ This analysis does not quantify observational uncertainty or establish a cause. 
 
 ## Sources and Assistance
 
-Temperature data: NOAA OISST v2.1 monthly means through NOAA PSL and ERDDAP. Coastline: Natural Earth.
+Temperature data: NOAA OISST v2.1 monthly means through NOAA PSL and ERDDAP. The maps use latitude and longitude directly, without a coastline layer.
 
 See `data/README.md` for data-access instructions and `docs/references.md` for source URLs and scientific references.
+
+Code, calculations, tests, and draft materials were prepared with assistance from ChatGPT (Codex).

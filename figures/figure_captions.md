@@ -1,27 +1,9 @@
-# Scientific figure captions
+# Figure captions
 
-**Figure 1. Annual regional sea surface temperature anomalies, 1982–2025.**
-The regional mean covers ocean grid cells centered within 18–23°N and 162–153°W.
-Cosine(latitude) weighting accounts for grid-cell area. Annual means weight monthly
-temperatures by calendar days. Anomalies subtract the mean annual temperature for
-1991–2020 (25.414 °C). The dashed line is a descriptive least-squares
-fit of +0.178 °C per decade. It does not constitute causal attribution or a
-formal significance test. Source: NOAA OISST v2.1 monthly means.
+**Figure 1.** Annual regional Sea Surface Temperature (SST) anomalies, 1982-2025, relative to the 1991-2020 mean of 25.414 °C. Spatial means use cosine(latitude) weights and annual means use calendar-day weights. Source: NOAA OISST v2.1 monthly means.
 
-**Figure 2. Seasonal comparison between 1982–1991 and 2016–2025.**
-The upper panel shows the mean regional SST for each calendar month in two equal
-ten-year periods. The lower panel subtracts the earlier monthly climatology from
-the later climatology. Spatial weights and the fixed ocean mask match Figure 1.
-Source: NOAA OISST v2.1 monthly means.
+**Figure 2.** The calendar month regional Sea Surface Temperature (SST) averages for 1982-1991 and 2016-2025, with later-minus-earlier differences included below. Both periods contain ten years and use the same ocean cells and spatial weights. Source: NOAA OISST v2.1 monthly means.
 
-**Figure 3. Spatial pattern of SST change.**
-Colors show each ocean cell's 2016–2025 mean annual SST minus its 1982–1991 mean
-annual SST. Annual means weight months by calendar days, and each year contributes
-equally to its decade. The color scale centers on zero, and cells retain their
-native 0.25° spacing. Source: NOAA OISST v2.1; coastline: Natural Earth, 1:50m.
+**Figure 3.** Each ocean cell's mean annual Sea Surface Temperature (SST) change in 2016-2025 minus its mean annual SST in 1982-1991. The map retains the native 0.25° grid. Source: NOAA OISST v2.1 monthly means.
 
-**Figure 4. Study area and reference-period sea surface temperature.**
-Colors show the mean of annual SST over 1991–2020. The rectangle is the declared
-analysis region, rather than a nearshore reef monitoring boundary. Only the
-708 ocean cells with complete 1982–2025 coverage enter the analysis.
-Source: NOAA OISST v2.1; coastline: Natural Earth, 1:50m.
+**Figure 4.** The mean of annual Sea Surface Temperature over 1991-2020 in the 18–23°N, 162–153°W study region. In addition, the same 708 complete ocean cells are used throughout. Source: NOAA OISST v2.1 monthly means.

@@ -1,7 +1,6 @@
 """Small, known-answer tests of scientific behavior, without downloading data."""
 import numpy as np
 import pandas as pd
-import pytest
 import xarray as xr
 
 from src.analysis_tools import (subset_region, validate_monthly_sst, fixed_ocean_mask,
@@ -25,8 +24,8 @@ def test_subset_normalizes_longitude_without_changing_input():
 
 
 def test_subset_rejects_empty_box():
-    with pytest.raises(ValueError, match="No grid cells"):
-        subset_region(cube(), south=18, north=23, west=-162, east=-153)
+    np.testing.assert_raises(ValueError, subset_region, cube(),
+                             south=18, north=23, west=-162, east=-153)
 
 
 def test_validation_normal_and_missing_land():
@@ -34,23 +33,21 @@ def test_validation_normal_and_missing_land():
     data[:, 0, 0] = np.nan
     checks = validate_monthly_sst(data)
     assert checks["months"] == 24
-    assert checks["missing_fraction"] == pytest.approx(0.25)
+    assert np.isclose(checks["missing_fraction"], 0.25)
 
 
 def test_validation_rejects_missing_month():
-    with pytest.raises(ValueError, match="missing or duplicate"):
-        validate_monthly_sst(cube().isel(time=[0, 2, 3]))
+    np.testing.assert_raises(ValueError, validate_monthly_sst,
+                             cube().isel(time=[0, 2, 3]))
 
 
 def test_validation_rejects_wrong_units_and_range():
     data = cube()
     data.attrs["units"] = "K"
-    with pytest.raises(ValueError, match="Celsius"):
-        validate_monthly_sst(data)
+    np.testing.assert_raises(ValueError, validate_monthly_sst, data)
     data.attrs["units"] = "degree_C"
     data[0, 0, 0] = 100
-    with pytest.raises(ValueError, match="valid Celsius range"):
-        validate_monthly_sst(data)
+    np.testing.assert_raises(ValueError, validate_monthly_sst, data)
 
 
 def test_area_weights_known_answer():
@@ -81,8 +78,7 @@ def test_float32_source_accumulates_in_float64():
 def test_area_weights_reject_misaligned_mask():
     data = cube()
     mask = fixed_ocean_mask(data).assign_coords(longitude=[202, 203])
-    with pytest.raises(ValueError, match="match SST exactly"):
-        area_weighted_mean(data, mask)
+    np.testing.assert_raises(ValueError, area_weighted_mean, data, mask)
 
 
 def test_annual_mean_uses_leap_year_month_lengths():
@@ -93,8 +89,7 @@ def test_annual_mean_uses_leap_year_month_lengths():
 
 
 def test_annual_mean_rejects_partial_year():
-    with pytest.raises(ValueError, match="twelve"):
-        annual_mean(cube(11))
+    np.testing.assert_raises(ValueError, annual_mean, cube(11))
 
 
 def test_annual_mean_preserves_missing_month_in_vectorized_input():
@@ -116,8 +111,7 @@ def test_anomalies_vectorized_known_calendar_cycle():
 
 
 def test_anomalies_reject_incomplete_reference_period():
-    with pytest.raises(ValueError, match="every required month"):
-        monthly_anomalies(cube(12), 2000, 2001)
+    np.testing.assert_raises(ValueError, monthly_anomalies, cube(12), 2000, 2001)
 
 
 def test_linear_trend_vectorized_known_slopes():
@@ -136,13 +130,42 @@ def test_linear_trend_missing_cell_is_not_silently_fitted():
 
 
 def test_linear_trend_rejects_too_few_years():
-    with pytest.raises(ValueError, match="at least three"):
-        linear_trend(xr.DataArray([1., 2.], dims="year", coords={"year": [2000, 2001]}))
+    data = xr.DataArray([1., 2.], dims="year", coords={"year": [2000, 2001]})
+    np.testing.assert_raises(ValueError, linear_trend, data)
 
 
 def test_decade_difference_known_answer_and_missing_year():
     years = np.arange(1982, 2026)
     data = xr.DataArray(years * .01, dims="year", coords={"year": years})
-    assert float(decade_difference(data)) == pytest.approx(.34)
-    with pytest.raises(ValueError, match="missing years"):
-        decade_difference(data.sel(year=slice(1983, 2025)))
+    assert np.isclose(float(decade_difference(data)), .34)
+    np.testing.assert_raises(ValueError, decade_difference,
+                             data.sel(year=slice(1983, 2025)))
+
+
+def run_tests():
+    """Run the 18 checks and stop if any result is wrong."""
+    # NumPy checks raise AssertionError when a comparison fails.
+    checks = [
+        test_subset_normalizes_longitude_without_changing_input,
+        test_subset_rejects_empty_box,
+        test_validation_normal_and_missing_land,
+        test_validation_rejects_missing_month,
+        test_validation_rejects_wrong_units_and_range,
+        test_area_weights_known_answer,
+        test_fixed_mask_excludes_a_cell_missing_once,
+        test_float32_source_accumulates_in_float64,
+        test_area_weights_reject_misaligned_mask,
+        test_annual_mean_uses_leap_year_month_lengths,
+        test_annual_mean_rejects_partial_year,
+        test_annual_mean_preserves_missing_month_in_vectorized_input,
+        test_anomalies_vectorized_known_calendar_cycle,
+        test_anomalies_reject_incomplete_reference_period,
+        test_linear_trend_vectorized_known_slopes,
+        test_linear_trend_missing_cell_is_not_silently_fitted,
+        test_linear_trend_rejects_too_few_years,
+        test_decade_difference_known_answer_and_missing_year,
+    ]
+    for check in checks:
+        check()
+    print(f"{len(checks)} tests passed.")
+    return len(checks)

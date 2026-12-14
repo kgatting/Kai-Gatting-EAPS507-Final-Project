@@ -1,4 +1,4 @@
-# NOAA Regional Surface Sea Temperature (SST) Input
+# NOAA Regional Sea Surface Temperature (SST) Input
 
 The included `hawaii_oisst_monthly_1982_2025.nc` file is the original regional NOAA OISST v2.1 monthly snapshot. Within it contains real sea surface temperatures.
 

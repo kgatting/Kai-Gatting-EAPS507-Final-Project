@@ -1,6 +1,6 @@
-# Ocean Temperature Changes Around the Hawaiian Islands (1982-2025)
+# Kai Gatting EAPS 50700 Final Project
 
-**Kai Gatting EAPS 50700 Final Project**
+## Ocean Temperature Changes Around the Hawaiian Islands (1982-2025)
 
 Repository: [Kai-Gatting-EAPS507-Final-Project](https://github.com/kgatting/Kai-Gatting-EAPS507-Final-Project)
 
@@ -48,7 +48,7 @@ A least-squares line estimates the descriptive trend across all 44 annual values
 
 ## Validation
 
-The suite contains 18 tests covering normal inputs, expected errors, vectorized calculations, missing data, and calendar weighting. Where eight additional checks examine data coverage, coordinates, temperature ranges, masks, averages, anomalies, and trends. The validation results appear in `final_analysis.ipynb`. These are code and calculation checks, not statistical significance tests.
+The suite contains 18 tests covering normal inputs, expected errors, vectorized calculations, missing data, and calendar weighting. Where eight additional checks examine data coverage, coordinates, temperature ranges, masks, averages, anomalies, and trends. The validation results appear in `final_analysis.ipynb`. These are code and calculation checks, not statistical significance tests!
 
 ## Figures
 

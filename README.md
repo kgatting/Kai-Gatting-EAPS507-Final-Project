@@ -8,7 +8,7 @@ Repository: [Kai-Gatting-EAPS507-Final-Project](https://github.com/kgatting/Kai-
 
 How did sea surface temperatures around the main Hawaiian Islands change between 1982 and 2025?
 
-This project uses NOAA OISST v2.1 monthly data and Python with xarray. The regional temperature trend is +0.178 °C per decade. Where the 2016-2025 average was 25.947 °C, compared to 25.287 °C in 1982-1991, which is a difference of +0.660 °C. Therefore, all 12 months were warmer in the later decade. In addition, these are my descriptive results and no formal statistical significance test or causal attribution was performed.
+This project uses NOAA OISST v2.1 monthly data and Python with xarray. The regional temperature trend is +0.178 °C per decade. Where the 2016-2025 average was 25.947 °C, compared to 25.287 °C in 1982-1991, which is a difference of +0.660 °C. The average Sea Surface Temperature (SST) for each calendar month was also higher in 2016–2025 than in 1982–1991.. In addition, these are my descriptive results and no formal statistical significance test or causal attribution was performed.
 
 ## Project Files
 
@@ -34,7 +34,7 @@ Use **Python (My eaps227-2026 Kernel)**. The requirements file documents the pro
 3. Restart the kernel and run all cells from beginning to end.
 4. Check that all cells finish without errors and that the figures and test results appear and save the notebook with its outputs.
 
-The regional input file is included as `data/hawaii_oisst_monthly_1982_2025.nc` (approximately 3 MB), so running the analysis does not require a data download. The notebook recreates the figures and result tables and runs the tests. Data-access instructions and the source checksum are in `data/README.md`.
+The regional input file is included as `data/hawaii_oisst_monthly_1982_2025.nc`, so running the analysis does not require a data download. The notebook recreates the figures and result tables and runs the tests. In addition, data-access instructions and the source checks are in `data/README.md`!
 
 The notebook runs the unit tests near the end, so a separate terminal command is not needed for this workflow!
 
@@ -44,7 +44,7 @@ The data contain monthly sea surface temperature in degrees Celsius on a 0.25° 
 
 Xarray subsets the region, applies a fixed ocean mask, and calculates the averages and anomalies. Where regional means use cosine(latitude) weights to account for the grid-cell area. Also, annual means weight months by their number of days and the anomalies use a 1991-2020 baseline.
 
-A least-squares fit best describes the trend across all 44 annual values and the decade comparison gives each annual mean a equal weight. In addition, smaller and larger regional boxes provide a sensitivity check with trends near +0.177 °C per decade.
+A least-squares line estimates the descriptive trend across all 44 annual values. Where the decade comparison gives each annual mean its own equal weight. In addition, smaller and larger regional boxes provide a sensitivity check with trends near +0.177 °C per decade.
 
 ## Validation
 
